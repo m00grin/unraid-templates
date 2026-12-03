@@ -22,12 +22,15 @@ Optional settings (backgrounds, ignored domains and clients, view-only and priva
   <WebUI>http://[IP]:[PORT:4653]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/m00grin/unraid-templates/main/templates/ph-intercept.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/m00grin/unraid-templates/main/images/ph-intercept.png</Icon>
-  <ExtraParams>--cap-drop=ALL --security-opt=no-new-privileges --memory=128m --pids-limit=20</ExtraParams>
+  <ExtraParams>--read-only --cap-drop=ALL --security-opt=no-new-privileges --memory=128m --cpus=1 --pids-limit=20</ExtraParams>
   <PostArgs/>
   <Requires>A Pi-hole v6, AdGuard Home, Technitium DNS, or Blocky server the container can reach over the network.</Requires>
   <ExtraSearchTerms>pihole pi-hole adguard technitium blocky dns dashboard ad blocker visualizer</ExtraSearchTerms>
   <License>MIT</License>
-  <Changes>### 2026-11-22
+  <Changes>### 2026-12-03
+- New installs run read-only with a one-CPU limit, like the compose files (ph-intercept 1.7.0). Containers installed earlier keep their settings.
+
+### 2026-11-22
 - One set of settings for every ad-blocker, Blocky support, and a second ad-blocker of any kind for 2-player (ph-intercept 1.6.0). Containers installed earlier keep their settings and keep working.
 
 ### 2026-11-18
